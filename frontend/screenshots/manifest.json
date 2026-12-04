@@ -1,0 +1,393 @@
+[
+  {
+    "route": "/",
+    "finalUrl": "http://127.0.0.1:3000/",
+    "status": 200,
+    "title": "AgentGuard — Cost per completed AI task",
+    "screenshot": "pages\\home.png",
+    "notices": [
+      "The live ingestion and attribution path is not available in this preview. This is the intended product model.",
+      "Every metric in the sample is illustrative. Live event ingestion and cost attribution are not enabled.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/about",
+    "finalUrl": "http://127.0.0.1:3000/about",
+    "status": 200,
+    "title": "About | AgentGuard",
+    "screenshot": "pages\\about.png",
+    "notices": [
+      "AgentGuard’s product direction is to make the full execution legible, with cost-per-completed-task as the central measure. The current site is an interactive sample—not yet a live monitoring service.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/contact",
+    "finalUrl": "http://127.0.0.1:3000/contact",
+    "status": 200,
+    "title": "Contact | AgentGuard",
+    "screenshot": "pages\\contact.png",
+    "notices": [
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/console",
+    "finalUrl": "http://127.0.0.1:3000/console",
+    "status": 200,
+    "title": "Your account | AgentGuard",
+    "screenshot": "pages\\console.png",
+    "notices": [
+      "The sign-in route is a preview until the deployment has Clerk keys.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/docs",
+    "finalUrl": "http://127.0.0.1:3000/docs",
+    "status": 200,
+    "title": "Documentation | AgentGuard",
+    "screenshot": "pages\\docs.png",
+    "notices": [
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/docs/quickstart",
+    "finalUrl": "http://127.0.0.1:3000/docs/quickstart",
+    "status": 200,
+    "title": "Quickstart | AgentGuard Docs",
+    "screenshot": "pages\\docs-quickstart.png",
+    "notices": [
+      "Preview guide: This walkthrough uses sample data. It does not connect an agent, upload a log, or calculate a live cost per completed task.",
+      "Alerts: Review the sample explanations. Acknowledge actions in this preview are local interface behavior and are not saved to an account.",
+      "Every displayed figure in this preview is illustrative. Do not use it for budgeting, billing, or production decisions.",
+      "Keep sensitive logs out of the preview",
+      "The Connect Data screen can inspect a selected file locally and shows a redaction control, but the preview does not upload or process logs. Do not paste credentials, personal information, prompts, or other sensitive customer data into this sample experience. The redaction control is not a substitute for a verified ingestion and redaction pipeline.",
+      "What is not available yet",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/forgot-password",
+    "finalUrl": "http://127.0.0.1:3000/forgot-password",
+    "status": 200,
+    "title": "Forgot password | AgentGuard",
+    "screenshot": "pages\\forgot-password.png",
+    "notices": [
+      "Password recovery is not available in this preview",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/integrations",
+    "finalUrl": "http://127.0.0.1:3000/integrations",
+    "status": 200,
+    "title": "Integrations | AgentGuard",
+    "screenshot": "pages\\integrations.png",
+    "notices": [
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/pricing",
+    "finalUrl": "http://127.0.0.1:3000/pricing",
+    "status": 200,
+    "title": "Pricing | AgentGuard",
+    "screenshot": "pages\\pricing.png",
+    "notices": [
+      "Read the preview guide",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/privacy",
+    "finalUrl": "http://127.0.0.1:3000/privacy",
+    "status": 200,
+    "title": "Privacy Notice — Draft | AgentGuard",
+    "screenshot": "pages\\privacy.png",
+    "notices": [
+      "LEGAL · DRAFT",
+      "A draft outline of privacy topics that must be confirmed before AgentGuard handles customer data.",
+      "Draft only — not approved for use",
+      "Draft · publication pending legal review",
+      "Retention periods, deletion behavior, backups, and customer-request procedures have not been finalized. No retention commitment is made by this draft.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/product",
+    "finalUrl": "http://127.0.0.1:3000/product",
+    "status": 200,
+    "title": "Product | AgentGuard",
+    "screenshot": "pages\\product.png",
+    "notices": [
+      "This preview demonstrates sample interface concepts only. Live event ingestion, attribution and billing are not available.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/reset-password",
+    "finalUrl": "http://127.0.0.1:3000/reset-password",
+    "status": 200,
+    "title": "Reset password | AgentGuard",
+    "screenshot": "pages\\reset-password.png",
+    "notices": [
+      "Password recovery is not available in this preview",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/security",
+    "finalUrl": "http://127.0.0.1:3000/security",
+    "status": 200,
+    "title": "Security | AgentGuard",
+    "screenshot": "pages\\security.png",
+    "notices": [
+      "A clear account of what this preview does—and does not do.",
+      "Do not submit production data to this preview",
+      "The public preview displays sample data and does not accept workflow events or log uploads.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/sign-in",
+    "finalUrl": "http://127.0.0.1:3000/sign-in",
+    "status": 200,
+    "title": "Sign in | AgentGuard",
+    "screenshot": "pages\\sign-in.png",
+    "notices": [
+      "Authentication is not configured for this preview",
+      "Workspace creation and production data access are not enabled.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/sign-up",
+    "finalUrl": "http://127.0.0.1:3000/sign-up",
+    "status": 200,
+    "title": "Create account | AgentGuard",
+    "screenshot": "pages\\sign-up.png",
+    "notices": [
+      "Authentication is not configured for this preview",
+      "Workspace creation and production data access are not enabled.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/terms",
+    "finalUrl": "http://127.0.0.1:3000/terms",
+    "status": 200,
+    "title": "Terms of Service — Draft | AgentGuard",
+    "screenshot": "pages\\terms.png",
+    "notices": [
+      "LEGAL · DRAFT",
+      "A draft outline of topics that must be resolved before AgentGuard offers a production service.",
+      "Draft only — not approved for use",
+      "Draft · publication pending legal review",
+      "Governing jurisdiction and the legal notice address are not configured. Do not rely on this draft as an agreement.",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/verify-email",
+    "finalUrl": "http://127.0.0.1:3000/verify-email",
+    "status": 200,
+    "title": "Verify email | AgentGuard",
+    "screenshot": "pages\\verify-email.png",
+    "notices": [
+      "Email verification is not configured in this preview",
+      "Product preview · Sample data",
+      "Terms Draft",
+      "Privacy Draft",
+      "Pricing, legal terms and production integrations are not yet available."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/dashboard",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research.png",
+    "notices": [
+      "Preview · not connected",
+      "Ticket classification and draft replies",
+      "Sample data · Preview values"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/alerts",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/alerts",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-alerts.png",
+    "notices": [
+      "Preview · not connected"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/dashboard",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/dashboard",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-dashboard.png",
+    "notices": [
+      "Preview · not connected",
+      "Ticket classification and draft replies",
+      "Sample data · Preview values"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/onboarding",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/onboarding",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-onboarding.png",
+    "notices": [
+      "Preview · not connected",
+      "Preview import",
+      "Preview records before processing"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/settings",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/settings",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-settings.png",
+    "notices": [
+      "Preview · not connected",
+      "Changes shown here are for preview only."
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/tasks/tsk-91b4e8",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/tasks/tsk-91b4e8",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-tasks-tsk-91b4e8.png",
+    "notices": [
+      "Preview · not connected"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/workflows",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/workflows",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-workflows.png",
+    "notices": [
+      "Preview · not connected",
+      "Ticket classification and draft replies"
+    ],
+    "errors": [],
+    "navigationError": null
+  },
+  {
+    "route": "/w/atlas-research/workflows/code-reviewer",
+    "finalUrl": "http://127.0.0.1:3000/w/atlas-research/workflows/code-reviewer",
+    "status": 200,
+    "title": "AgentGuard",
+    "screenshot": "pages\\w-atlas-research-workflows-code-reviewer.png",
+    "notices": [
+      "Preview · not connected"
+    ],
+    "errors": [],
+    "navigationError": null
+  }
+]

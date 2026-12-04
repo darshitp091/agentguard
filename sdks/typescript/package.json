@@ -1,0 +1,25 @@
+{
+  "name": "@agentguard/sdk",
+  "version": "0.1.0",
+  "description": "Privacy-conscious usage instrumentation for AgentGuard",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./providers": "./dist/providers.js",
+    "./integrations/openai-agents": "./dist/integrations/openai-agents.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
