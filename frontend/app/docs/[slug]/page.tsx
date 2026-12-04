@@ -38,8 +38,22 @@ export default async function DocArticlePage({ params }: DocRouteProps) {
     notFound();
   }
 
-  const markdownPath = path.resolve(process.cwd(), "..", "docs", page.file);
-  const markdown = await readFile(markdownPath, "utf8");
+  const candidates = [
+    path.resolve(process.cwd(), "docs", page.file),
+    path.resolve(process.cwd(), "..", "docs", page.file),
+  ];
+  let markdown = "";
+  let lastError: unknown = null;
+  for (const markdownPath of candidates) {
+    try {
+      markdown = await readFile(markdownPath, "utf8");
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (!markdown && lastError) throw lastError;
 
   return (
     <MarketingShell>
