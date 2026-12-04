@@ -30,8 +30,13 @@ export function ArchitectureGraph() {
       aria-label="AgentGuard execution architecture"
     >
       <div className="architecture-toolbar">
-        <span><i /> Execution map</span>
-        <span className="architecture-live">Live sample</span>
+        <span><i /> Agent execution</span>
+        <span className="architecture-live">Provider data</span>
+      </div>
+      <div className="architecture-meta">
+        <span>WORKSPACE</span>
+        <strong>Example week</strong>
+        <span>7 days</span>
       </div>
       <svg viewBox="0 0 480 306" role="img" aria-label="Agent execution nodes connected to task attribution and cost">
         <defs>
