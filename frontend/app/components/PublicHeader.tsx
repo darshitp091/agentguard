@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ShieldCheck, UserRound } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "../lib/supabase-browser";
@@ -17,8 +18,9 @@ const navigation = [
 ];
 
 function NavigationLinks() {
+  const pathname = usePathname();
   return navigation.map((item) => (
-    <Link href={item.href} key={item.href}>{item.label}</Link>
+    <Link href={item.href} key={item.href} aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}>{item.label}</Link>
   ));
 }
 

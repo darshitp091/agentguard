@@ -259,7 +259,7 @@ export function OnboardingFlow({
         <h3>Supported event fields</h3>
         <p>Required: <code>event</code>, <code>task_ref</code>, and <code>workflow</code>. Event types: <code>llm_call</code>, <code>tool_call</code>, <code>retry</code>, <code>model_switch</code>.</p>
         <div className="onboarding-checklist">
-          <span><Check size={14} /> Upload is blocked until private access is configured</span>
+          <span><Check size={14} /> Uploads require verified workspace access</span>
           <span><Check size={14} /> Duplicate events are reported by the API</span>
           <span><Check size={14} /> Invalid records prevent the upload</span>
         </div>

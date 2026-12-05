@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { PublicHeader } from "./PublicHeader";
+import { PublicSmoothScroll } from "./PublicSmoothScroll";
 
 export function MarketingShell({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <>
+    <div className="public-experience">
+      <PublicSmoothScroll />
       <PublicHeader />
       <noscript><style>{".scroll-reveal, .auth-entrance { opacity: 1 !important; transform: none !important; }"}</style></noscript>
       <main className="marketing">{children}</main>
@@ -21,6 +23,7 @@ export function MarketingShell({ children }: Readonly<{ children: React.ReactNod
           <div className="public-footer-group">
             <h2>Explore</h2>
             <Link href="/product">Product</Link>
+            <Link href="/about">About</Link>
             <Link href="/integrations">Integrations</Link>
             <Link href="/pricing">Pricing</Link>
           </div>
@@ -41,6 +44,6 @@ export function MarketingShell({ children }: Readonly<{ children: React.ReactNod
           <span>Pricing, legal terms and production integrations are not yet available.</span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

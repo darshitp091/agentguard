@@ -5,17 +5,17 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg-primary: 12 10 22;
-  --bg-secondary: 20 17 32;
-  --text-primary: 246 247 248;
-  --text-secondary: 178 171 194;
-  --accent: 162 130 243;
-  --accent-text: 208 191 255;
-  --ink: 12 10 22;
+  --bg-primary: 255 255 255;
+  --bg-secondary: 246 247 248;
+  --text-primary: 10 11 13;
+  --text-secondary: 91 97 104;
+  --accent: 47 111 237;
+  --accent-text: 47 111 237;
+  --ink: 10 11 13;
   --lime: 209 244 75;
-  --surface-shadow: 38 20 81;
+  --surface-shadow: 10 11 13;
   --type-h1: 80px;
   --type-h2: 60px;
   --type-h3: 50px;
@@ -24,29 +24,29 @@
   --type-body: 16px;
   --type-body-small: 14px;
   --type-caption: 12px;
-  --status-good: 63 191 127;
-  --status-warning: 224 165 62;
-  --status-critical: 242 102 102;
-  --chart-grid: 121 108 146;
+  --status-good: 30 142 90;
+  --status-warning: 199 125 26;
+  --status-critical: 212 60 60;
+  --chart-grid: 228 230 232;
 }
 
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-primary: 12 10 22;
-  --bg-secondary: 20 17 32;
+  --bg-primary: 10 11 13;
+  --bg-secondary: 21 23 26;
   --text-primary: 246 247 248;
-  --text-secondary: 204 196 218;
-  --accent: 162 130 243;
-  --accent-text: 208 191 255;
-  --ink: 38 20 81;
+  --text-secondary: 155 161 168;
+  --accent: 91 141 245;
+  --accent-text: 174 200 255;
+  --ink: 10 11 13;
   --lime: 209 244 75;
   --surface-shadow: 0 0 0;
   --status-good: 63 191 127;
   --status-warning: 224 165 62;
   --status-critical: 242 102 102;
-  --chart-grid: 121 108 146;
+  --chart-grid: 38 42 46;
 }
 
 @layer base {
@@ -54,6 +54,10 @@
     min-height: 100%;
     background-color: rgb(var(--bg-primary));
     scroll-behavior: smooth;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
   }
 
   body {
@@ -77,6 +81,10 @@
   button,
   a {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  svg.lucide {
+    stroke-width: 1.5;
   }
 
   code,

@@ -10,9 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { MarketingShell } from "./components/MarketingShell";
-import { HeroFloat } from "./components/HeroFloat";
 import { CountUp, RevealSection } from "./components/PublicMotion";
-import { ArchitectureGraph } from "./components/ArchitectureGraph";
+import { TaskCostPreview } from "./components/TaskCostPreview";
 import { billingPlans } from "./lib/billing-plans";
 import dashboardScreenshot from "../screenshots/pages/w-atlas-research-dashboard.png";
 
@@ -86,7 +85,7 @@ export default function HomePage() {
           <p className="hero-description">For engineering teams building and operating AI-agent workflows.</p>
           <div className="hero-actions"><Link className="button button-primary" href="/sign-up">Create an account</Link></div>
         </div>
-        <HeroFloat><ArchitectureGraph /></HeroFloat>
+        <TaskCostPreview />
       </section>
 
       <RevealSection className="landing-capabilities" aria-label="Product capabilities">
@@ -123,6 +122,13 @@ export default function HomePage() {
               <Icon size={22} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
+              {title === "Cost per completed task" && (
+                <div className="feature-flow" aria-hidden="true">
+                  <div><span>Model calls</span><span>Tools</span><span>Retries</span></div>
+                  <i />
+                  <strong>Completed task</strong>
+                </div>
+              )}
             </article>
           ))}
         </div>

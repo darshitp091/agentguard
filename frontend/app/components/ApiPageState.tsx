@@ -31,8 +31,8 @@ export function ApiEmptyState({
 export function CostQualityNotice() {
   return (
     <div className="cost-quality-notice" role="note">
-      Only provider-reported costs are included. Tasks with missing event costs are marked
-      incomplete and excluded from complete-task cost averages and trends.
+      Only provider-reported costs count. A task missing any event cost is incomplete and
+      excluded from averages and trends.
     </div>
   );
 }

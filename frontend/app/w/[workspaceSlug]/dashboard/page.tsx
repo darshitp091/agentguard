@@ -89,7 +89,7 @@ export default async function DashboardPage({
           <div className="metric-footer"><span>Across all workflows</span><span className="metric-window">all time</span></div>
         </article>
         <article className="metric-card">
-          <div className="metric-label"><span>Complete provider-reported cost</span><span className="metric-icon"><GitBranch size={16} /></span></div>
+          <div className="metric-label"><span>Fully costed spend</span><span className="metric-icon"><GitBranch size={16} /></span></div>
           <div className="metric-value">{formatCost(totalSpend, settings.currency)}</div>
           <div className="metric-footer"><span>{incompleteTasks.toLocaleString()} tasks excluded for missing costs</span><span className="metric-window">all time</span></div>
         </article>

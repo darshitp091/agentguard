@@ -14,10 +14,10 @@ export function CostTrendChart({ compact = false, points, currency }: CostTrendC
   }
   const width = 720;
   const height = compact ? 140 : 228;
-  const left = compact ? 0 : 44;
+  const left = 0;
   const top = 14;
   const plotWidth = width - left - 12;
-  const plotHeight = height - 34;
+  const plotHeight = height - 28;
   const values = points.map((point) => Number(point.total_cost));
   const dataMin = Math.min(...values);
   const dataMax = Math.max(...values);
@@ -29,29 +29,45 @@ export function CostTrendChart({ compact = false, points, currency }: CostTrendC
     const y = top + ((max - value) / (max - min)) * plotHeight;
     return `${x},${y}`;
   });
-  const first = coordinates[0].split(",");
   const last = coordinates[coordinates.length - 1].split(",");
   const path = coordinates.join(" ");
-  const fill = `${left},${height - 20} ${path} ${width - 12},${height - 20}`;
+  const fill = `${left},${height - top} ${path} ${width - 12},${height - top}`;
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 2,
+  });
 
   return (
     <div className={`cost-chart${compact ? " cost-chart-compact" : ""}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Daily total workflow spend">
-        {[0, 1, 2, 3].map((step) => {
-          const y = top + (step / 3) * plotHeight;
-          const label = new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency,
-            maximumFractionDigits: 2,
-          }).format(max - step * (max - min) / 3);
-          return <g key={step}><line x1={left} x2={width - 12} y1={y} y2={y} className="chart-rule" />{!compact && <text x="0" y={y + 4} className="chart-axis-label">{label}</text>}</g>;
-        })}
-        <polygon points={fill} className="cost-chart-fill" />
-        <polyline points={path} className="cost-chart-line" />
-        <circle cx={last[0]} cy={last[1]} r="4.5" className="cost-chart-point" />
-        {!compact && <text x={first[0]} y={height - 3} className="chart-day-label">{points[0].date}</text>}
-        {!compact && <text x={width - 38} y={height - 3} className="chart-day-label">{points[points.length - 1].date}</text>}
-      </svg>
+      <div className="cost-chart-body">
+        {!compact && (
+          <div className="cost-chart-axis" aria-hidden="true">
+            {[0, 1, 2, 3].map((step) => (
+              <span key={step}>{formatter.format(max - step * (max - min) / 3)}</span>
+            ))}
+          </div>
+        )}
+        <div className="cost-chart-plot">
+          <div className="cost-chart-graphic">
+            <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="Daily total workflow spend">
+              {[0, 1, 2, 3].map((step) => {
+                const y = top + (step / 3) * plotHeight;
+                return <line key={step} x1={left} x2={width - 12} y1={y} y2={y} className="chart-rule" />;
+              })}
+              <polygon points={fill} className="cost-chart-fill" />
+              <polyline points={path} className="cost-chart-line" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="cost-chart-endpoint" aria-hidden="true" style={{ left: `${Number(last[0]) / width * 100}%`, top: `${Number(last[1]) / height * 100}%` }} />
+          </div>
+          {!compact && (
+            <div className="cost-chart-dates" aria-hidden="true">
+              <span>{points[0].date}</span>
+              {points.length > 1 && <span>{points[points.length - 1].date}</span>}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -54,16 +54,21 @@ export function AuthPage({ mode, nextPath, notice }: AuthPageProps) {
   return (
     <MarketingShell>
       <AuthEntrance className="public-page auth-page">
-        <PublicPageHeader
-          description={copy.description}
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-        />
+        <div className="auth-intro">
+          <PublicPageHeader
+            description={copy.description}
+            eyebrow={copy.eyebrow}
+            title={copy.title}
+          />
+          <div className="auth-trace" aria-hidden="true">
+            <span /><span /><span /><i /><strong />
+          </div>
+          <p className="auth-privacy-note">
+            Supabase securely manages your password and session. Never share your password or
+            verification links.
+          </p>
+        </div>
         <AuthForm mode={mode} nextPath={nextPath} notice={notice} />
-        <p className="auth-privacy-note">
-          Supabase securely manages your password and session. Never share your password or
-          verification links.
-        </p>
       </AuthEntrance>
     </MarketingShell>
   );

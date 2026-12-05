@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 const statusItems = [
   {
-    title: "No live agent-data ingestion",
-    detail: "The public preview displays sample data and does not accept workflow events or log uploads.",
+    title: "Workspace event ingestion",
+    detail: "Workspace APIs support event ingestion using an ingestion key or authenticated workspace access. Public product examples use sample data.",
     icon: Check,
   },
   {
-    title: "Private workspace APIs are disabled",
-    detail: "Tenant data endpoints fail closed until an authentication provider and membership checks are configured.",
+    title: "Workspace access checks",
+    detail: "Workspace data endpoints require an authenticated user and verified workspace membership. Tenant isolation still requires independent security review.",
     icon: Check,
   },
   {
@@ -33,13 +33,13 @@ export default function SecurityPage() {
       <div className="public-page">
         <PublicPageHeader
           eyebrow="SECURITY AND PRIVACY"
-          title="A clear account of what this preview does—and does not do."
+          title="A clear account of security in the preview."
           description="Security details should be verifiable, not implied. This page describes the current product boundary and avoids claims about controls that have not been independently reviewed."
         />
         <PublicNotice title="Do not submit production data to this preview" tone="warning">
           <p>
-            The sample interface is not a production data-processing service. Keep credentials,
-            personal data, customer content and confidential traces out of it.
+            Workspace features are in preview and have not completed independent security review.
+            Keep credentials, personal data, customer content and confidential traces out of it.
           </p>
         </PublicNotice>
         <RevealSection className="security-status-list" aria-label="Current product status">

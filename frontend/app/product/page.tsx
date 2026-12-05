@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, GitBranch, Layers3, RotateCcw } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MarketingShell } from "../components/MarketingShell";
 import { CatiExplainer } from "../components/CatiExplainer";
 import { PublicPageHeader } from "../components/PublicPage";
 import { RevealSection } from "../components/PublicMotion";
+import { TaskCostPreview } from "../components/TaskCostPreview";
 
 export const metadata: Metadata = {
   title: "Product | AgentGuard",
   description: "Understand the full cost of an AI-agent task, including its model calls, tools and retries.",
 };
-
-const runSteps = [
-  { icon: Layers3, name: "Model call", detail: "Planning · 1,840 input / 420 output tokens", cost: "$0.1124" },
-  { icon: GitBranch, name: "Tool call", detail: "Search index · completed", cost: "$0.0180" },
-  { icon: RotateCcw, name: "Retry", detail: "Validation failed · second attempt", cost: "$0.0180" },
-  { icon: Layers3, name: "Model call", detail: "Final response · completed", cost: "$0.1347" },
-];
 
 export default function ProductPage() {
   return (
@@ -40,19 +34,7 @@ export default function ProductPage() {
               View plans <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="product-run" aria-label="Illustrative task cost breakdown">
-            {runSteps.map(({ icon: Icon, name, detail, cost }) => (
-              <div className="product-run-step" key={`${name}-${detail}`}>
-                <span className="product-run-icon"><Icon size={15} /></span>
-                <span className="product-run-detail"><strong>{name}</strong><small>{detail}</small></span>
-                <b>{cost}</b>
-              </div>
-            ))}
-            <div className="product-run-total">
-              <span><Check size={14} /> Completed task</span>
-              <strong>$0.2831</strong>
-            </div>
-          </div>
+          <TaskCostPreview />
         </RevealSection>
         <RevealSection className="public-feature-list" aria-label="Product principles">
           <article>

@@ -9,7 +9,7 @@ export function RevealSection({ className = "", children, ...props }: HTMLMotion
     <motion.section
       {...props}
       className={`scroll-reveal ${className}`}
-      initial={false}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
