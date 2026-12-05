@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { MarketingShell } from "./components/MarketingShell";
-import { CountUp, RevealSection } from "./components/PublicMotion";
+import { CountUp, FlowConnector, RevealSection } from "./components/PublicMotion";
 import { TaskCostPreview } from "./components/TaskCostPreview";
 import { billingPlans } from "./lib/billing-plans";
 import dashboardScreenshot from "../screenshots/pages/w-atlas-research-dashboard.png";
@@ -125,7 +125,7 @@ export default function HomePage() {
               {title === "Cost per completed task" && (
                 <div className="feature-flow" aria-hidden="true">
                   <div><span>Model calls</span><span>Tools</span><span>Retries</span></div>
-                  <i />
+                  <FlowConnector className="feature-flow-connector" />
                   <strong>Completed task</strong>
                 </div>
               )}

@@ -294,6 +294,33 @@ body {
   font-weight: 400;
 }
 
+.task-preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-preview-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  padding: 7px 4px;
+  color: rgb(var(--muted-strong));
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.task-preview-motion-toggle:hover {
+  color: rgb(var(--warm-white));
+}
+
+.task-preview-motion-toggle:focus-visible {
+  outline: 2px solid rgb(var(--violet-soft));
+  outline-offset: 2px;
+}
+
 .task-preview-content {
   display: grid;
   grid-template-areas:
@@ -379,6 +406,23 @@ body {
 .task-flow-active {
   stroke: rgb(var(--violet));
   stroke-width: 2;
+}
+
+.task-flow-pulse {
+  fill: none;
+  stroke: rgb(var(--violet-soft));
+  stroke-dasharray: 12 88;
+  stroke-linecap: round;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgb(var(--violet) / 85%));
+  opacity: 0;
+}
+
+.task-flow-halo {
+  fill: rgb(var(--violet) / 35%);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
 }
 
 .task-flow-dot {
@@ -769,7 +813,7 @@ body {
   gap: 8px;
 }
 
-.feature-flow span,
+.feature-flow > div span,
 .feature-flow strong {
   border: 1px solid rgb(var(--line-strong));
   border-radius: var(--radius-sm);
@@ -779,10 +823,26 @@ body {
   font-weight: 500;
 }
 
-.feature-flow i {
+.feature-flow-connector {
   width: clamp(18px, 4vw, 64px);
-  height: 1px;
-  background: rgb(var(--violet));
+}
+
+.public-flow-connector {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(var(--violet) / 45%);
+}
+
+.public-flow-spark {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: rgb(var(--violet-soft));
+  box-shadow: 0 0 8px rgb(var(--violet));
+  opacity: 0;
 }
 
 .feature-flow strong {
@@ -1043,8 +1103,6 @@ body {
 
 .about-flow-connector {
   width: clamp(24px, 4vw, 54px);
-  height: 1px;
-  background: rgb(var(--violet-soft));
 }
 
 .about-flow-task {
@@ -2012,6 +2070,16 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .task-preview-motion-toggle {
+    display: none;
+  }
+
+  .task-flow-pulse,
+  .task-flow-halo,
+  .public-flow-spark {
+    opacity: 0 !important;
+  }
+
   *,
   *::before,
   *::after {

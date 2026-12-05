@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MarketingShell } from "../components/MarketingShell";
 import { PublicPageHeader } from "../components/PublicPage";
-import { RevealSection } from "../components/PublicMotion";
+import { FlowConnector, RevealSection } from "../components/PublicMotion";
 
 export const metadata: Metadata = {
   title: "About | AgentGuard",
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <span className="about-flow-caption">One execution</span>
             <div className="about-flow-diagram">
               <div className="about-flow-events"><span>Model calls</span><span>Tools</span><span>Retries</span></div>
-              <div className="about-flow-connector" />
+              <FlowConnector className="about-flow-connector" />
               <div className="about-flow-task"><span>Completed</span><strong>Task</strong></div>
             </div>
           </div>

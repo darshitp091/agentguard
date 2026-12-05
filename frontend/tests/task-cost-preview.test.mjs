@@ -30,6 +30,70 @@ test("sample task events can be inspected with a keyboard", async () => {
   }
 });
 
+test("sample flow animates, can be paused, and respects motion preferences", async () => {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  try {
+    await page.goto(origin);
+    const preview = page.getByLabel("Illustrative task cost breakdown");
+    const pulse = preview.locator(".task-flow-pulse");
+    await preview.locator(".task-preview-flow").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const pulse = document.querySelector(".task-flow-pulse");
+      return pulse && parseFloat(getComputedStyle(pulse).opacity) > 0;
+    });
+    const firstOffset = await pulse.evaluate((element) => getComputedStyle(element).strokeDashoffset);
+    await page.waitForTimeout(300);
+    assert.notEqual(await pulse.evaluate((element) => getComputedStyle(element).strokeDashoffset), firstOffset);
+
+    await preview.getByRole("button", { name: "Pause sample animation" }).click();
+    assert.equal(await pulse.count(), 0);
+    await preview.getByRole("button", { name: "Resume sample animation" }).click();
+    await page.waitForFunction(() => {
+      const pulse = document.querySelector(".task-flow-pulse");
+      return pulse && parseFloat(getComputedStyle(pulse).opacity) > 0;
+    });
+
+    await preview.getByRole("button", { name: /Retry/ }).click();
+    assert.match(await pulse.getAttribute("d"), /^M75 70/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(() => !document.querySelector(".task-flow-pulse"));
+    assert.equal(await preview.getByRole("button", { name: "Pause sample animation" }).count(), 0);
+    assert.equal(await preview.getByRole("button", { name: /Retry/ }).getAttribute("aria-pressed"), "true");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.waitForFunction(() => {
+      const pulse = document.querySelector(".task-flow-pulse");
+      return pulse && parseFloat(getComputedStyle(pulse).opacity) > 0;
+    });
+  } finally {
+    await page.close();
+  }
+});
+
+test("public workflow connectors show a brief signal", async () => {
+  for (const [route, selector] of [
+    ["/", ".feature-flow-connector"],
+    ["/about", ".about-flow-connector"],
+  ]) {
+    const page = await browser.newPage({ reducedMotion: "no-preference", viewport: { width: 390, height: 300 } });
+    try {
+      await page.goto(`${origin}${route}`);
+      const spark = page.locator(`${selector} .public-flow-spark`);
+      await spark.scrollIntoViewIfNeeded();
+      await page.waitForFunction((target) => {
+        const element = document.querySelector(target);
+        return element && parseFloat(getComputedStyle(element).opacity) > 0;
+      }, `${selector} .public-flow-spark`);
+      const transform = await spark.evaluate((element) => getComputedStyle(element).transform);
+      await page.waitForTimeout(300);
+      assert.notEqual(await spark.evaluate((element) => getComputedStyle(element).transform), transform);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      assert.equal(await spark.evaluate((element) => getComputedStyle(element).opacity), "0");
+    } finally {
+      await page.close();
+    }
+  }
+});
+
 test("sample task preview fits the requested viewport widths", async () => {
   const page = await browser.newPage();
   try {

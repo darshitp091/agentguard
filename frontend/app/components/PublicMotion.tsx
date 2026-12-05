@@ -33,6 +33,21 @@ export function AuthEntrance({ className, children }: { className: string; child
   );
 }
 
+export function FlowConnector({ className }: { className: string }) {
+  const reducedMotion = useReducedMotion();
+  return (
+    <span className={`public-flow-connector ${className}`} aria-hidden="true">
+      <motion.span
+        className="public-flow-spark"
+        initial={false}
+        whileInView={reducedMotion === false ? { x: ["-100%", "220%"], opacity: [0, 1, 0] } : undefined}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 2, ease: "easeInOut", repeat: 1 }}
+      />
+    </span>
+  );
+}
+
 export function CountUp({ value, decimals = 0, prefix = "" }: { value: number; decimals?: number; prefix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
